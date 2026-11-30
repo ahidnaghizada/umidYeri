@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ümid Yeri — İdarəetmə paneli</title>
+<link rel="stylesheet" href="admin.css">
+<base target="_blank">
+</head>
+<body>
+
+<!-- ================= GİRİŞ ================= -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <h1>Ümid Yeri Admin</h1>
+    <p>İdarəetmə panelinə giriş</p>
+    <div class="login-err" id="loginErr">İstifadəçi adı və ya şifrə yanlışdır.</div>
+    <input type="text" id="loginUser" placeholder="İstifadəçi adı" autocomplete="username">
+    <input type="password" id="loginPass" placeholder="Şifrə" autocomplete="current-password">
+    <button id="loginBtn">Daxil ol</button>
+    <p class="login-hint">İlkin giriş: admin / umid2026 (Parametrlər bölməsindən dəyişin)</p>
+  </div>
+</div>
+
+<!-- ================= ADMIN ================= -->
+<div class="admin" id="admin">
+  <aside class="sidebar">
+    <div class="sidebar__logo">Ümid <span>Yeri</span> Admin</div>
+    <a href="#" class="active" data-tab="dashboard">📊 Panel</a>
+    <a href="#" data-tab="applications">📥 Müraciətlər <span id="appBadge"></span></a>
+    <a href="#" data-tab="messages">✉️ Mesajlar <span id="msgBadge"></span></a>
+    <a href="#" data-tab="news">📰 Xəbərlər</a>
+    <a href="#" data-tab="projects">🗂️ Layihələr</a>
+    <a href="#" data-tab="shop">🛍️ Mağaza</a>
+    <a href="#" data-tab="orders">🧾 Sifarişlər</a>
+    <a href="#" data-tab="partners">🤝 Tərəfdaşlar</a>
+    <a href="#" data-tab="stats">📈 Statistika</a>
+    <a href="#" data-tab="reports">📄 Hesabatlar</a>
+    <a href="#" data-tab="backup">💾 Nüsxə</a>
+    <a href="#" data-tab="settings">⚙️ Parametrlər</a>
+    <div class="sidebar__foot">
+      <a href="index.html" target="_blank" style="color:#888;font-size:12px">🌐 Sayta bax</a><br><br>
+      <button id="logoutBtn">Çıxış</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h2 id="tabTitle">Panel</h2>
+      <button class="btn-save" id="saveAll">💾 Yadda saxla</button>
+    </div>
+
+    <!-- ===== Panel ===== -->
+    <section class="tab active" id="tab-dashboard">
+      <div class="panel-note">💡 Məzmun dəyişiklikləri avtomatik yadda saxlanılır. "💾 Yadda saxla" düyməsi cari vəziyyəti lokal bazaya yazır.</div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="table-wrap"><table><thead><tr><th>Növ</th><th>Ad</th><th>Email</th><th>Tarix</th><th>Status</th></tr></thead><tbody id="latestApps"></tbody></table></div>
+    </section>
+
+    <!-- ===== Müraciətlər ===== -->
+    <section class="tab" id="tab-applications">
+      <div class="table-wrap"><table><thead><tr><th>Növ</th><th>Ad</th><th>Email</th><th>Telefon</th><th>Qeyd</th><th>Tarix</th><th>Status</th><th></th></tr></thead><tbody id="appsTable"></tbody></table></div>
+    </section>
+
+    <!-- ===== Mesajlar ===== -->
+    <section class="tab" id="tab-messages">
+      <div class="table-wrap"><table><thead><tr><th>Ad</th><th>Email</th><th>Mövzu</th><th>Mesaj</th><th>Tarix</th><th>Status</th><th></th></tr></thead><tbody id="msgsTable"></tbody></table></div>
+    </section>
+
+    <!-- ===== Xəbərlər ===== -->
+    <section class="tab" id="tab-news">
+      <div class="form-card" id="newsForm">
+        <h3 id="newsFormTitle">Yeni xəbər əlavə et</h3>
+        <input type="hidden" id="newsId">
+        <div class="form-grid">
+          <div><label>Şəkil (fayl yolu)</label><input type="text" id="newsImg" placeholder="images/news1.jpg"></div>
+          <div><label>Tarix</label><input type="date" id="newsDate"></div>
+          <div class="full"><label>Başlıq (AZ)</label><input type="text" id="newsTitleAz"></div>
+          <div class="full"><label>Başlıq (EN)</label><input type="text" id="newsTitleEn"></div>
+          <div class="full"><label>Başlıq (RU)</label><input type="text" id="newsTitleRu"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="newsSave">Əlavə et</button>
+          <button class="btn-ghost" id="newsCancel" style="display:none">Ləğv et</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Şəkil</th><th>Tarix</th><th>Başlıq (AZ)</th><th></th></tr></thead><tbody id="newsTable"></tbody></table></div>
+    </section>
+
+    <!-- ===== Layihələr ===== -->
+    <section class="tab" id="tab-projects">
+      <div class="form-card" id="projForm">
+        <h3 id="projFormTitle">Yeni layihə əlavə et</h3>
+        <input type="hidden" id="projId">
+        <div class="form-grid">
+          <div><label>Şəkil</label><input type="text" id="projImg" placeholder="images/project1.jpg"></div>
+          <div><label>Status</label><select id="projStatus"><option value="active">Davam edir</option><option value="done">Tamamlanıb</option><option value="new">Yeni</option></select></div>
+          <div><label>Ad (AZ)</label><input type="text" id="projTitleAz"></div>
+          <div><label>Ad (EN)</label><input type="text" id="projTitleEn"></div>
+          <div><label>Ad (RU)</label><input type="text" id="projTitleRu"></div>
+          <div class="full"><label>Təsvir (AZ)</label><input type="text" id="projDescAz"></div>
+          <div class="full"><label>Təsvir (EN)</label><input type="text" id="projDescEn"></div>
+          <div class="full"><label>Təsvir (RU)</label><input type="text" id="projDescRu"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="projSave">Əlavə et</button>
+          <button class="btn-ghost" id="projCancel" style="display:none">Ləğv et</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Şəkil</th><th>Ad</th><th>Status</th><th></th></tr></thead><tbody id="projTable"></tbody></table></div>
+    </section>
+
+    <!-- ===== Mağaza ===== -->
+    <section class="tab" id="tab-shop">
+      <div class="form-card" id="prodForm">
+        <h3 id="prodFormTitle">Yeni məhsul əlavə et</h3>
+        <input type="hidden" id="prodId">
+        <div class="form-grid">
+          <div><label>Şəkil</label><input type="text" id="prodImg" placeholder="images/shop1.jpg"></div>
+          <div><label>Qiymət (₼)</label><input type="number" id="prodPrice" min="0" step="0.01"></div>
+          <div><label>Ad (AZ)</label><input type="text" id="prodNameAz"></div>
+          <div><label>Ad (EN)</label><input type="text" id="prodNameEn"></div>
+          <div><label>Ad (RU)</label><input type="text" id="prodNameRu"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="prodSave">Əlavə et</button>
+          <button class="btn-ghost" id="prodCancel" style="display:none">Ləğv et</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Şəkil</th><th>Ad</th><th>Qiymət</th><th></th></tr></thead><tbody id="prodTable"></tbody></table></div>
+    </section>
+
+    <!-- ===== Sifarişlər ===== -->
+    <section class="tab" id="tab-orders">
+      <div class="table-wrap"><table><thead><tr><th>Məhsul</th><th>Qiymət</th><th>Müştəri</th><th>Tarix</th><th>Status</th><th></th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+    </section>
+
+    <!-- ===== Tərəfdaşlar ===== -->
+    <section class="tab" id="tab-partners">
+      <div class="form-card" id="partnerForm">
+        <h3 id="partnerFormTitle">Yeni tərəfdaş əlavə et</h3>
+        <input type="hidden" id="partnerId">
+        <div class="form-grid">
+          <div><label>Ad</label><input type="text" id="partnerName"></div>
+          <div class="full"><label>Loqo (fayl yolu)</label><input type="text" id="partnerImg" placeholder="images/partner1.png"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="partnerSave">Əlavə et</button>
+          <button class="btn-ghost" id="partnerCancel" style="display:none">Ləğv et</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Loqo</th><th>Ad</th><th></th></tr></thead><tbody id="partnerTable"></tbody></table></div>
+    </section>
+
+    <!-- ===== Statistika ===== -->
+    <section class="tab" id="tab-stats">
+      <div class="form-card">
+        <h3>Əsas göstəricilər (saytın Ana səhifəsində görünür)</h3>
+        <div id="statsEditor"></div>
+      </div>
+    </section>
+
+    <!-- ===== Hesabatlar ===== -->
+    <section class="tab" id="tab-reports">
+      <div class="form-card" id="reportForm">
+        <h3>Yeni hesabat əlavə et (PDF)</h3>
+        <div class="form-grid">
+          <div><label>Ad</label><input type="text" id="reportName" placeholder="2026 İllik hesabat"></div>
+          <div class="full"><label>Fayl yolu</label><input type="text" id="reportUrl" placeholder="reports/hesabat-2026.pdf"></div>
+        </div>
+        <div class="file-drop">💡 PDF faylı sayt qovluğunda <b>reports/</b> altına yükləyin və yolunu yazın.<br><input type="file" id="reportFile" accept=".pdf" style="margin-top:12px"></div>
+        <div class="form-actions"><button class="btn-primary" id="reportSave">Əlavə et</button></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Ad</th><th>Fayl</th><th></th></tr></thead><tbody id="reportsTable"></tbody></table></div>
+    </section>
+
+    <!-- ===== Nüsxə ===== -->
+    <section class="tab" id="tab-backup">
+      <div class="form-card">
+        <h3>Ehtiyat nüsxə (backup)</h3>
+        <p style="color:#777;font-size:14px;margin-bottom:16px">Bütün məzmunu JSON faylı kimi eksport edin və ya əvvəlki nüsxəni bərpa edin.</p>
+        <div class="backup-actions">
+          <button class="btn-primary" id="exportBtn">⬇️ Nüsxəni yüklə (JSON)</button>
+          <label class="btn-ghost" style="cursor:pointer">⬆️ Nüsxədən bərpa et<input type="file" id="importFile" accept=".json" hidden></label>
+          <button class="btn-ghost" id="resetBtn" style="color:#c00;border-color:#ecc">🔄 Fabrik parametrlərinə sıfırla</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Parametrlər ===== -->
+    <section class="tab" id="tab-settings">
+      <div class="form-card">
+        <h3>Admin giriş məlumatları</h3>
+        <div class="form-grid">
+          <div><label>İstifadəçi adı</label><input type="text" id="setUser"></div>
+          <div><label>Yeni şifrə</label><input type="password" id="setPass" placeholder="Dəyişmək üçün yazın"></div>
+        </div>
+        <div class="form-actions"><button class="btn-primary" id="settingsSave">Yadda saxla</button></div>
+      </div>
+      <div class="form-card">
+        <h3>Sayt məlumatları (Əlaqə bölməsi)</h3>
+        <div class="form-grid">
+          <div><label>Ünvan</label><input type="text" id="setAddr"></div>
+          <div><label>Telefon</label><input type="text" id="setPhone"></div>
+          <div><label>Email</label><input type="email" id="setEmail"></div>
+        </div>
+        <div class="form-actions"><button class="btn-primary" id="siteSave">Yadda saxla</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>

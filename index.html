@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ümid Yeri — hər uşağın gələcəyə açılan qapısı</title>
+<meta name="description" content="Ümid Yeri — uşaqların sosial müdafiəsi, reabilitasiya və müstəqil həyata hazırlanması üzrə təşkilat.">
+<link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#home" class="logo">
+      <!-- ÖZ LOQONUZU images/logo.png kimi əlavə edin -->
+      <img src="images/logo.png" alt="Ümid Yeri" class="logo__img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+      <span class="logo__text" style="display:none">Ümid <span>Yeri</span></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav__link" data-i18n="nav_home">Ana səhifə</a>
+      <a href="#about" class="nav__link" data-i18n="nav_about">Haqqımızda</a>
+      <a href="#activities" class="nav__link" data-i18n="nav_activities">Fəaliyyətimiz</a>
+      <a href="#projects" class="nav__link" data-i18n="nav_projects">Layihələrimiz</a>
+      <a href="#results" class="nav__link" data-i18n="nav_results">Nəticələrimiz</a>
+      <a href="#partners" class="nav__link" data-i18n="nav_partners">Tərəfdaşlarımız</a>
+      <a href="#media" class="nav__link" data-i18n="nav_media">Media</a>
+      <a href="#contact" class="nav__link" data-i18n="nav_contact">Əlaqə</a>
+    </nav>
+
+    <div class="header__actions">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="az">AZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+      <a href="#donate" class="btn btn--red" data-i18n="nav_donate">İanə et</a>
+      <button class="burger" id="burger" aria-label="Menyu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <h1 data-i18n="hero_title">Hər uşağın gələcəyə açılan qapısı</h1>
+      <p data-i18n="hero_text">Ümid Yeri — uşaqlara təhlükəsiz mühit, qayğı, təhsil və müstəqil həyata hazırlıq təqdim edən sosial təşkilatdır. Dəstəyinizlə daha çox uşağın həyatına toxuna bilərik.</p>
+      <div class="hero__btns">
+        <a href="#donate" class="btn btn--red" data-i18n="hero_btn1">Dəstək ol</a>
+        <a href="#about" class="btn btn--outline" data-i18n="hero_btn2">Daha ətraflı</a>
+      </div>
+    </div>
+    <div class="hero__img hero-slider" id="heroSlider">
+      <!-- İstədiyiniz qədər şəkil əlavə edin: hər biri bir slayddır (images/hero1.jpg, hero2.jpg, ...) -->
+      <img src="images/hero1.jpg" alt="Ümid Yeri uşaqları" class="hero-slide active">
+      <img src="images/hero2.jpg" alt="Ümid Yeri fəaliyyəti" class="hero-slide">
+      <img src="images/hero3.jpg" alt="Ümid Yeri layihələri" class="hero-slide">
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats" id="results">
+  <div class="container">
+    <h2 class="section-title" data-i18n="stats_title">Rəqəmlərlə Ümid Yeri</h2>
+    <div class="stats__grid" id="statsGrid"><!-- statistika admin paneldən yüklənir --></div>
+    <p class="stats__note" data-i18n="stat_note">İllik fəaliyyət hesabatları PDF formatında Media bölməsində yerləşdirilir.</p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <h2 class="section-title" data-i18n="about_title">Haqqımızda</h2>
+    <div class="about__grid">
+      <div class="about__img img-frame">
+        <!-- ÖZ ŞƏKLİNİZİ images/about.jpg kimi əlavə edin -->
+        <img src="images/about.jpg" alt="Ümid Yeri haqqında" onerror="this.parentElement.classList.add('img-placeholder')">
+      </div>
+      <div class="about__text">
+        <p data-i18n="about_p1">Ümid Yeri sosial müdafiəyə ehtiyacı olan uşaqlara təhlükəsiz mühit, gündəlik qayğı, psixoloji dəstək, təhsil və müstəqil həyata hazırlıq təqdim edir.</p>
+        <p data-i18n="about_p2">Missiyamız — hər uşağın öz qabiliyyətlərini aşkar etməsi, cəmiyyətə inteqrasiyası və layiqli gələcək qazanması üçün bərabər imkan yaratmaqdır.</p>
+        <ul class="about__list">
+          <li data-i18n="about_li1">Missiya və məqsədlər</li>
+          <li data-i18n="about_li2">Fəaliyyət prinsipləri və dəyərlər</li>
+          <li data-i18n="about_li3">Rəhbərlik və komanda</li>
+          <li data-i18n="about_li4">Hüquqi məlumatlar</li>
+        </ul>
+        <a href="#contact" class="btn btn--red" data-i18n="about_btn">Bizimlə əlaqə</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACTIVITIES ================= -->
+<section class="section section--gray" id="activities">
+  <div class="container">
+    <h2 class="section-title" data-i18n="act_title">Fəaliyyətimiz</h2>
+    <div class="cards-grid">
+      <div class="card"><div class="card__icon">🛡️</div><h3 data-i18n="act1">Uşaqların sosial müdafiəsi</h3><p data-i18n="act1_t">Təhlükəsiz mühit və hüquqi müdafiə.</p></div>
+      <div class="card"><div class="card__icon">💛</div><h3 data-i18n="act2">Sosial reabilitasiya</h3><p data-i18n="act2_t">Psixoloji dəstək və reabilitasiya xidmətləri.</p></div>
+      <div class="card"><div class="card__icon">📚</div><h3 data-i18n="act3">Təhsil və fərdi inkişaf</h3><p data-i18n="act3_t">Məktəb dəstəyi, dərnəklər və inkişaf proqramları.</p></div>
+      <div class="card"><div class="card__icon">🤝</div><h3 data-i18n="act4">Sosial adaptasiya</h3><p data-i18n="act4_t">Cəmiyyətə inteqrasiya və ünsiyyət bacarıqları.</p></div>
+      <div class="card"><div class="card__icon">🏠</div><h3 data-i18n="act5">Ailə ilə iş</h3><p data-i18n="act5_t">Ailə reinteqrasiyası və gücləndirilməsi.</p></div>
+      <div class="card"><div class="card__icon">☀️</div><h3 data-i18n="act6">Günərzi qayğı</h3><p data-i18n="act6_t">Gündəlik qayğı və isti qida xidməti.</p></div>
+      <div class="card"><div class="card__icon">🎨</div><h3 data-i18n="act7">Yaradıcılıq və idman</h3><p data-i18n="act7_t">İncəsənət, əl işləri və idman dərnəkləri.</p></div>
+      <div class="card"><div class="card__icon">⭐</div><h3 data-i18n="act8">Müstəqil həyata hazırlıq</h3><p data-i18n="act8_t">Peşə hazırlığı və özünüidarə bacarıqları.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEVELOPMENT PATH ================= -->
+<section class="section" id="path">
+  <div class="container">
+    <h2 class="section-title" data-i18n="path_title">Uşağın inkişaf yolu</h2>
+    <div class="timeline">
+      <div class="timeline__item"><span class="timeline__num">1</span><h3 data-i18n="path1">İlkin qəbul və sosial qiymətləndirmə</h3></div>
+      <div class="timeline__item"><span class="timeline__num">2</span><h3 data-i18n="path2">Təhlükəsizlik və gündəlik qayğı</h3></div>
+      <div class="timeline__item"><span class="timeline__num">3</span><h3 data-i18n="path3">Psixoloji və sosial reabilitasiya</h3></div>
+      <div class="timeline__item"><span class="timeline__num">4</span><h3 data-i18n="path4">Təhsil və fərdi inkişaf</h3></div>
+      <div class="timeline__item"><span class="timeline__num">5</span><h3 data-i18n="path5">Sosial adaptasiya və inteqrasiya</h3></div>
+      <div class="timeline__item"><span class="timeline__num">6</span><h3 data-i18n="path6">Müstəqil həyata hazırlıq</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section section--gray" id="projects">
+  <div class="container">
+    <h2 class="section-title" data-i18n="proj_title">Layihələrimiz</h2>
+    <div class="projects-grid" id="projectsGrid"><!-- layihələr admin paneldən yüklənir --></div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section class="section" id="shop">
+  <div class="container">
+    <h2 class="section-title" data-i18n="shop_title">Onlayn mağaza</h2>
+    <p class="section-sub" data-i18n="shop_sub">Uşaqların əl işləri və xeyriyyə məhsulları. Hər alış bir uşağa dəstəkdir.</p>
+    <div class="shop-grid" id="shopGrid"><!-- məhsullar admin paneldən yüklənir --></div>
+  </div>
+</section>
+
+<!-- ================= DONATE ================= -->
+<section class="donate" id="donate">
+  <div class="container donate__inner">
+    <div>
+      <h2 data-i18n="donate_title">Dəstək olun, ümid yaradın</h2>
+      <p data-i18n="donate_text">Birdəfəlik və ya aylıq ianəniz uşaqlara qayğı, təhsil və gələcək bəxş edir.</p>
+    </div>
+    <form class="donate-form" id="donateForm">
+      <div class="donate-amounts">
+        <button type="button" class="amount-btn" data-amount="10">10 ₼</button>
+        <button type="button" class="amount-btn" data-amount="25">25 ₼</button>
+        <button type="button" class="amount-btn active" data-amount="50">50 ₼</button>
+        <button type="button" class="amount-btn" data-amount="100">100 ₼</button>
+      </div>
+      <input type="number" id="customAmount" placeholder="Və ya məbləğ daxil edin" min="1">
+      <div class="donate-type">
+        <label><input type="radio" name="dtype" value="once" checked> <span data-i18n="donate_once">Birdəfəlik</span></label>
+        <label><input type="radio" name="dtype" value="monthly"> <span data-i18n="donate_monthly">Aylıq</span></label>
+      </div>
+      <button type="submit" class="btn btn--white" data-i18n="donate_btn">İanə et</button>
+      <p class="donate-note" data-i18n="donate_note">Ödəniş təhlükəsiz şəkildə həyata keçirilir. Bank kartı məlumatlarınız saxlanılmır.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="section" id="partners">
+  <div class="container">
+    <h2 class="section-title" data-i18n="partners_title">Tərəfdaşlarımız</h2>
+    <div class="partners-grid" id="partnersGrid"><!-- tərəfdaş loqoları admin paneldən yüklənir --></div>
+  </div>
+</section>
+
+<!-- ================= MEDIA / NEWS ================= -->
+<section class="section section--gray" id="media">
+  <div class="container">
+    <h2 class="section-title" data-i18n="media_title">Media və xəbərlər</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Xəbər axtar..." data-i18n-ph="search_ph">
+    </div>
+    <div class="news-grid" id="newsGrid"><!-- xəbərlər admin paneldən yüklənir --></div>
+    <div class="media-links">
+      <a href="#" class="btn btn--outline" data-i18n="media_gal">Fotoqalereya</a>
+      <a href="#" class="btn btn--outline" data-i18n="media_vid">Videolar</a>
+      <a href="#" class="btn btn--outline" data-i18n="media_press">Mətbuatda biz</a>
+      <span id="reportsWrap"><!-- hesabatlar admin paneldən yüklənir --></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INVOLVE ================= -->
+<section class="section" id="involve">
+  <div class="container">
+    <h2 class="section-title" data-i18n="involve_title">Bizə qoşulun</h2>
+    <div class="cards-grid cards-grid--3">
+      <div class="card card--red">
+        <div class="card__icon">❤️</div>
+        <h3 data-i18n="inv1">Könüllü ol</h3>
+        <p data-i18n="inv1_t">Vaxtınız və bacarıqlarınızla uşaqlara dəstək olun.</p>
+        <button class="btn btn--white open-modal" data-modal="volunteer" data-i18n="inv1_btn">Müraciət et</button>
+      </div>
+      <div class="card card--red">
+        <div class="card__icon">🤝</div>
+        <h3 data-i18n="inv2">Tərəfdaşlıq</h3>
+        <p data-i18n="inv2_t">Şirkətinizlə əməkdaşlıq və korporativ dəstək imkanları.</p>
+        <button class="btn btn--white open-modal" data-modal="partner" data-i18n="inv2_btn">Təklif göndər</button>
+      </div>
+      <div class="card card--red">
+        <div class="card__icon">💳</div>
+        <h3 data-i18n="inv3">Dost kartı</h3>
+        <p data-i18n="inv3_t">"Mən Ümid Yeri Dostuyam" dəstək kartı ilə fərq yaradın.</p>
+        <button class="btn btn--white open-modal" data-modal="card" data-i18n="inv3_btn">Kart əldə et</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section section--gray" id="contact">
+  <div class="container">
+    <h2 class="section-title" data-i18n="contact_title">Əlaqə</h2>
+    <div class="contact__grid">
+      <div class="contact__info">
+        <p><strong data-i18n="c_addr">Ünvan:</strong> Bakı şəh., Azərbaycan</p>
+        <p><strong data-i18n="c_phone">Telefon:</strong> +994 12 000 00 00</p>
+        <p><strong>Email:</strong> info@umidyeri.az</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+          <a href="#" aria-label="TikTok">🎵</a>
+        </div>
+        <div class="map-placeholder img-frame img-placeholder" data-i18n="map_ph">Xəritə (Google Maps embed əlavə edin)</div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="cName" required data-i18n-ph="f_name" placeholder="Adınız">
+        <input type="email" id="cEmail" required data-i18n-ph="f_email" placeholder="E-poçtunuz">
+        <input type="text" id="cSubject" data-i18n-ph="f_subject" placeholder="Mövzu">
+        <textarea id="cMsg" rows="5" required data-i18n-ph="f_msg" placeholder="Mesajınız"></textarea>
+        <button type="submit" class="btn btn--red" data-i18n="f_btn">Göndər</button>
+        <p class="form-note" data-i18n="f_note">Abunəlik: yeniliklər barədə məlumat almaq üçün e-poçtunuzu qeyd edin.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <strong>Ümid Yeri</strong>
+      <p data-i18n="footer_tag">Hər uşağın gələcəyə açılan qapısı.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#about" data-i18n="nav_about">Haqqımızda</a>
+      <a href="#projects" data-i18n="nav_projects">Layihələrimiz</a>
+      <a href="#media" data-i18n="nav_media">Media</a>
+      <a href="#donate" data-i18n="nav_donate">İanə et</a>
+      <a href="admin.html">Admin</a>
+    </div>
+    <p class="footer__copy">© 2026 Ümid Yeri. <span data-i18n="footer_rights">Bütün hüquqlar qorunur.</span></p>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal">
+  <div class="modal__box">
+    <button class="modal__close" id="modalClose">✕</button>
+    <h3 id="modalTitle">Müraciət</h3>
+    <form id="modalForm">
+      <input type="text" required placeholder="Ad, soyad" data-i18n-ph="m_name">
+      <input type="email" required placeholder="E-poçt" data-i18n-ph="m_email">
+      <input type="tel" placeholder="Telefon" data-i18n-ph="m_phone">
+      <textarea rows="4" placeholder="Qeydləriniz" data-i18n-ph="m_note"></textarea>
+      <button type="submit" class="btn btn--red" data-i18n="m_btn">Göndər</button>
+    </form>
+  </div>
+</div>
+
+<!-- Toast bildiriş -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
